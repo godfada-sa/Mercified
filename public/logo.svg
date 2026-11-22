@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" role="img" aria-labelledby="mercifiedTitle">
+  <title id="mercifiedTitle">MERCIFIED — Medical Apparel</title>
+  <g fill="#0B2A44">
+    <!-- Medical cross (ghosted) -->
+    <path d="M96 8h36a10 10 0 0 1 10 10v40h40a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-40v40a10 10 0 0 1-10 10H96a10 10 0 0 1-10-10v-40H46a10 10 0 0 1-10-10V68a10 10 0 0 1 10-10h40V18A10 10 0 0 1 96 8Z" opacity="0.16"/>
+    <!-- Caduceus -->
+    <g fill="none" stroke="#0B2A44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M114 48v82"/>
+      <path d="M112 50c-13-8-26-11-37-7 9 3 15 8 19 14 7-3 12-3 18-1"/>
+      <path d="M116 50c13-8 26-11 37-7-9 3-15 8-19 14-7-3-12-3-18-1"/>
+      <path d="M114 74c-16 6 16 12 0 18s16 12 0 18c-8 3-13 6-15 11"/>
+      <path d="M114 74c16 6-16 12 0 18s-16 12 0 18c8 3 13 6 15 11"/>
+    </g>
+    <circle cx="114" cy="45" r="7" fill="#0B2A44"/>
+    <!-- Wordmark -->
+    <text x="186" y="96" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="1.5">MERCIFIED</text>
+    <text x="188" y="130" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="7.4" opacity="0.72">MEDICAL APPAREL</text>
+  </g>
+</svg>

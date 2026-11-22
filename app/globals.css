@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    --hairline-dark: rgba(255, 255, 255, 0.12);
+    --hairline-light: rgba(9, 9, 11, 0.12);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bone font-sans text-obsidian antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #1b4d3e;
+    color: #f4f1ec;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  /* Quiet, clinical focus ring */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .eyebrow {
+    @apply text-[0.65rem] font-semibold uppercase leading-none tracking-[0.22em];
+  }
+
+  .hairline {
+    border-color: var(--hairline-light);
+  }
+
+  .hairline-dark {
+    border-color: var(--hairline-dark);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-obsidian px-8 py-4 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white hover:text-obsidian;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-current bg-transparent px-8 py-4 text-[0.7rem] font-bold uppercase tracking-[0.2em] transition-colors duration-300;
+  }
+
+  .field {
+    @apply w-full border border-obsidian/15 bg-white px-4 py-3 text-sm text-obsidian placeholder:text-obsidian/35 focus:border-obsidian focus:outline-none;
+  }
+
+  .field-dark {
+    @apply w-full border border-white/20 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-white/60 focus:outline-none;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.28;
+    mix-blend-mode: overlay;
+  }
+
+  .grain-strong::after {
+    opacity: 0.45;
+  }
+
+  .vignette::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at 50% 45%,
+      transparent 35%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keeps the visual size, grows the touch area to at least 44px. */
+  .tap-target {
+    @apply relative;
+  }
+
+  .tap-target::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* Custom scrollbar for the storefront */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f1ec;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c4bb;
+  border: 3px solid #f4f1ec;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a39d93;
+}
+
+/* Startup curtain: the logo draws itself in, stroke by stroke. */
+@keyframes pl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pl-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes pl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pl-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: pl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.pl-draw-cross {
+  animation-duration: 1.3s;
+}
+
+.pl-draw-1 {
+  animation-delay: 100ms;
+}
+.pl-draw-2 {
+  animation-delay: 180ms;
+}
+.pl-draw-3 {
+  animation-delay: 270ms;
+}
+.pl-draw-4 {
+  animation-delay: 380ms;
+}
+.pl-draw-5 {
+  animation-delay: 470ms;
+}
+
+.pl-dot {
+  opacity: 0;
+  animation: pl-fade 300ms ease-out 780ms both;
+}
+
+.pl-reveal {
+  animation: pl-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) 850ms both;
+}
+
+.pl-reveal-2 {
+  animation-delay: 1030ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

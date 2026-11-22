@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-11-21T23:08:38.039Z",
+  "signature": "#741A3D",
+  "signatureGradient": {
+    "start": "#310B1A",
+    "end": "#8A3F5C"
+  },
+  "colourways": [
+    {
+      "slug": "emerald",
+      "name": "Surgical Emerald",
+      "hex": "#1B4D3E",
+      "start": "#13382C",
+      "end": "#2B6653"
+    },
+    {
+      "slug": "ceil-blue",
+      "name": "Ceil Medical Blue",
+      "hex": "#1E3A5F",
+      "start": "#162B49",
+      "end": "#31588A"
+    },
+    {
+      "slug": "obsidian",
+      "name": "Obsidian Midnight",
+      "hex": "#18181B",
+      "start": "#121214",
+      "end": "#2C2C32"
+    },
+    {
+      "slug": "signature",
+      "name": "Signature Mulberry",
+      "hex": "#741A3D",
+      "start": "#310B1A",
+      "end": "#8A3F5C"
+    }
+  ],
+  "extracted": {
+    "variant": [
+      {
+        "hex": "#3B5499",
+        "pixels": 146705
+      },
+      {
+        "hex": "#425B9E",
+        "pixels": 90441
+      },
+      {
+        "hex": "#445BA2",
+        "pixels": 68335
+      },
+      {
+        "hex": "#344D93",
+        "pixels": 46830
+      }
+    ],
+    "base": [
+      {
+        "hex": "#741A3D",
+        "pixels": 50884
+      },
+      {
+        "hex": "#681837",
+        "pixels": 43029
+      },
+      {
+        "hex": "#85244A",
+        "pixels": 35176
+      },
+      {
+        "hex": "#57132B",
+        "pixels": 22791
+      }
+    ]
+  }
+}

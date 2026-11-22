@@ -1,0 +1,231 @@
+{
+  "/images/scrubs/apex-ceil-blue.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/apex-ceil-blue-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/apex-ceil-blue-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/apex-ceil-blue-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/apex-ceil-blue-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/apex-emerald.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/apex-emerald-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/apex-emerald-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/apex-emerald-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/apex-emerald-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/apex-obsidian.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/apex-obsidian-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/apex-obsidian-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/apex-obsidian-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/apex-obsidian-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/apex-signature.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/apex-signature-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/apex-signature-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/apex-signature-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/apex-signature-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/apex-stone.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/apex-stone-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/apex-stone-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/apex-stone-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/apex-stone-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/lab-ivory.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/lab-ivory-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/lab-ivory-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/lab-ivory-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/lab-ivory-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/scrub-base-cutout.png": {
+    "width": 879,
+    "height": 996,
+    "sources": [
+      {
+        "url": "/images/scrubs/scrub-base-cutout-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/scrub-base-cutout-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/scrub-base-cutout-640.webp",
+        "width": 640,
+        "height": 725
+      },
+      {
+        "url": "/images/scrubs/scrub-base-cutout-800.webp",
+        "width": 800,
+        "height": 906
+      }
+    ]
+  },
+  "/images/scrubs/scrub-mulberry-cutout.png": {
+    "width": 666,
+    "height": 665,
+    "sources": [
+      {
+        "url": "/images/scrubs/scrub-mulberry-cutout-320.webp",
+        "width": 320,
+        "height": 320
+      },
+      {
+        "url": "/images/scrubs/scrub-mulberry-cutout-480.webp",
+        "width": 480,
+        "height": 479
+      },
+      {
+        "url": "/images/scrubs/scrub-mulberry-cutout-640.webp",
+        "width": 640,
+        "height": 639
+      }
+    ]
+  },
+  "/images/scrubs/scrub-reference-cutout.png": {
+    "width": 881,
+    "height": 999,
+    "sources": [
+      {
+        "url": "/images/scrubs/scrub-reference-cutout-320.webp",
+        "width": 320,
+        "height": 363
+      },
+      {
+        "url": "/images/scrubs/scrub-reference-cutout-480.webp",
+        "width": 480,
+        "height": 544
+      },
+      {
+        "url": "/images/scrubs/scrub-reference-cutout-640.webp",
+        "width": 640,
+        "height": 726
+      },
+      {
+        "url": "/images/scrubs/scrub-reference-cutout-800.webp",
+        "width": 800,
+        "height": 907
+      }
+    ]
+  }
+}

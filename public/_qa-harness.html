@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>QA harness</title>
+  </head>
+  <body style="margin: 0">
+    <iframe id="frame" style="border: 0; display: block"></iframe>
+    <script>
+      const frame = document.getElementById("frame");
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      async function loadAt(path, width, height, settle = 500) {
+        frame.style.width = width + "px";
+        frame.style.height = (height || 900) + "px";
+        frame.src = path;
+        await new Promise((resolve) => {
+          frame.onload = resolve;
+        });
+        await wait(settle);
+        return frame.contentWindow;
+      }
+
+      async function measure(win) {
+        const doc = win.document;
+        const iw = win.innerWidth;
+        const de = doc.documentElement;
+        const horizScroll = de.scrollWidth > iw + 1;
+
+        const overflowing = [];
+        for (const el of doc.querySelectorAll("body *")) {
+          const cs = win.getComputedStyle(el);
+          if (cs.position === "fixed" || cs.display === "none") continue;
+          const rc = el.getBoundingClientRect();
+          if (rc.width > 0 && (rc.right > iw + 1 || rc.left < -1)) {
+            overflowing.push({
+              tag: el.tagName,
+              text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40),
+              left: Math.round(rc.left),
+              right: Math.round(rc.right),
+            });
+          }
+        }
+
+        const clippedText = [];
+        for (const el of doc.querySelectorAll("body *")) {
+          const cs = win.getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") continue;
+          if (
+            el.children.length === 0 &&
+            (el.textContent || "").trim().length > 3 &&
+            el.scrollWidth > el.clientWidth + 1 &&
+            cs.overflowX === "hidden"
+          ) {
+            clippedText.push({
+              text: el.textContent.trim().slice(0, 40),
+              clientW: el.clientWidth,
+              scrollW: el.scrollWidth,
+            });
+          }
+        }
+
+        const brokenImgs = [...doc.images]
+          .filter(
+            (img) =>
+              img.complete &&
+              img.getAttribute("src") &&
+              img.naturalWidth === 0
+          )
+          .map((img) => img.src);
+
+        const controls = [...doc.querySelectorAll("a[href], button, input, select, textarea")]
+          .filter((el) => {
+            const cs = win.getComputedStyle(el);
+            const rc = el.getBoundingClientRect();
+            return (
+              cs.display !== "none" &&
+              cs.visibility !== "hidden" &&
+              rc.width > 0 &&
+              rc.height > 0 &&
+              !el.disabled
+            );
+          })
+          .map((el) => {
+            const rc = el.getBoundingClientRect();
+            const after = win.getComputedStyle(el, "::after");
+            const expand =
+              after && after.position === "absolute" && after.content !== "none" ? 4 : 0;
+            return {
+              label: (el.getAttribute("aria-label") || el.textContent || el.getAttribute("placeholder") || "")
+                .trim()
+                .slice(0, 28),
+              tag: el.tagName,
+              w: Math.round(rc.width + expand * 2),
+              h: Math.round(rc.height + expand * 2),
+            };
+          })
+          .filter((c) => c.w < 44 || c.h < 44);
+
+        return {
+          horizScroll,
+          overflowing: overflowing.slice(0, 5),
+          overflowingCount: overflowing.length,
+          clippedText,
+          brokenImgs,
+          undersizedCount: controls.length,
+          undersized: controls.slice(0, 8),
+        };
+      }
+
+      async function runAt(path, width, height, settle) {
+        const win = await loadAt(path, width, height, settle);
+        return { ...(await measure(win)), requestedWidth: width };
+      }
+
+      async function runSet(path, sizes, settle) {
+        const out = [];
+        for (const [w, h] of sizes) {
+          out.push(await runAt(path, w, h, settle));
+        }
+        return out;
+      }
+
+      window.loadAt = loadAt;
+      window.measure = measure;
+      window.runAt = runAt;
+      window.runSet = runSet;
+    </script>
+  </body>
+</html>
