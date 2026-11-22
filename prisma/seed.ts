@@ -4,11 +4,9 @@
  *
  *   npm run db:seed
  */
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "crypto";
-
-const prisma = new PrismaClient();
+import prisma from "../lib/prisma";
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
