@@ -21,7 +21,7 @@ role-gated operations dashboard. Built to the brief in
 | Styling    | Tailwind CSS 3.4, self-hosted Archivo + Inter (`next/font/local`) |
 | Motion     | Framer Motion 11                                              |
 | State      | Zustand 5 (persisted bag)                                     |
-| Data       | Prisma 5 + SQLite                                             |
+| Data       | Prisma 5 + PostgreSQL                                         |
 | Auth       | `jose` HS256 JWT in an httpOnly cookie + `bcryptjs`           |
 | Images     | `sharp` asset pipeline (background keying → cutout → recolour) |
 
@@ -34,12 +34,12 @@ No external SaaS dependencies: fonts, images, and brand marks are all committed 
 ```bash
 npm install
 npm run assets      # rebuild brand + product imagery from source pins (optional, see below)
-npm run db:push     # create prisma/dev.db
+npm run db:deploy   # apply PostgreSQL migrations
 npm run db:seed     # 8 products, 4-colourway Apex set, reviews, demo orders, users
 npm run dev         # http://localhost:3000
 ```
 
-One-shot variant: `npm run setup` (assets + db:push + db:seed).
+Start the local PostgreSQL database with `docker compose up -d db`, then copy `.env.example` to `.env` and adjust values if needed. One-shot variant: `npm run setup` (assets + database setup + seed).
 
 > **Windows note:** if `npm` is blocked by an execution-policy error for `npm.ps1`, use
 > `npm.cmd` instead.
@@ -51,21 +51,22 @@ One-shot variant: `npm run setup` (assets + db:push + db:seed).
 | `npm run dev`   | Dev server                                               |
 | `npm run build` | `prisma generate` + production build                     |
 | `npm run start` | Serve the production build                               |
+| `npm run db:deploy` | Apply committed Prisma migrations                    |
 | `npm run db:reset` | Force-reset the database and reseed                   |
 | `npm run assets`   | Redownload reference pins, trace the logo, build cutouts and colourways |
 
 ### Environment
 
-`.env` ships with working local defaults:
+Set these values in `.env` for local development. `.env.example` contains the PostgreSQL connection settings for Docker:
 
 ```ini
-DATABASE_URL="file:./dev.db"
-AUTH_SECRET="mercified-dev-secret-change-in-production-0f9a2c7d4e6b8a1f"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/mercified?schema=public"
+DIRECT_URL="postgresql://postgres:postgres@localhost:5432/mercified?schema=public"
+AUTH_SECRET="replace-with-a-random-secret-of-at-least-32-characters"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
-**Change `AUTH_SECRET` before deploying.** It signs the session cookie; rotating it invalidates
-every existing session.
+For Vercel, connect a PostgreSQL provider from the Marketplace (for example Neon) and set `DATABASE_URL` to its pooled connection string and `DIRECT_URL` to its direct/unpooled connection string. Set a unique random `AUTH_SECRET` and the public `NEXT_PUBLIC_SITE_URL` for each deployment environment. The Vercel build runs `prisma migrate deploy` before building. Seed initial catalog/demo data once with `npm run db:seed` after the database is connected; do not rerun the seed against a database with live orders because it clears and recreates seed records.
 
 ---
 
@@ -149,7 +150,7 @@ User ──< Order ──< OrderItem >── Product ──< ProductVariant
 - `Order.totalAmount` is denormalised at checkout; `OrderItem` snapshots name, price, and image
   so historical orders survive catalogue edits.
 - Status values are plain strings (`PENDING` → `PROCESSING` → `SHIPPED` → `DELIVERED`, plus
-  `CANCELLED`) because SQLite has no native enums.
+  `CANCELLED`) as strings so order states can evolve without a database enum migration.
 
 Checkout runs in a single `prisma.$transaction`: it re-reads stock, rejects oversells, decrements
 each size, and writes the order — so two concurrent checkouts cannot both claim the last unit.

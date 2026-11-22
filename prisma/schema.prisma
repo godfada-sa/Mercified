@@ -1,13 +1,14 @@
 // MERCIFIED — Prisma schema
-// SQLite for instant local setup. Swap `provider` to "postgresql" for production.
+// PostgreSQL works locally and with serverless hosts such as Vercel.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider  = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -15,7 +16,7 @@ model User {
   name         String
   email        String   @unique
   passwordHash String
-  // CUSTOMER | ADMIN  (SQLite has no native enums)
+  // CUSTOMER | ADMIN
   role         String   @default("CUSTOMER")
   createdAt    DateTime @default(now())
 

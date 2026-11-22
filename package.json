@@ -6,17 +6,20 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",
+    "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts",
     "assets": "tsx scripts/build-assets.ts",
     "assets:responsive": "tsx scripts/responsive-images.ts",
-    "setup": "npm run assets && npm run db:push && npm run db:seed"
+    "setup": "npm run assets && npm run db:deploy && npm run db:seed"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts",
+    "schema": "prisma/schema.prisma"
   },
   "dependencies": {
     "@prisma/client": "5.20.0",

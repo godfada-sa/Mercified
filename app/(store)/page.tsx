@@ -4,8 +4,9 @@ import CollectionRail from "@/components/home/CollectionRail";
 import AboutBand from "@/components/home/AboutBand";
 import { getFeaturedProduct, listProducts } from "@/lib/products";
 
-/** Cached for 60s; admin writes and orders revalidate it immediately. */
-export const revalidate = 60;
+// Render the data-backed storefront at request time so Vercel builds do not
+// need a live database just to prerender the home page.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "MERCIFIED — Built For The Shift",

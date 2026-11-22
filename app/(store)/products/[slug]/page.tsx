@@ -3,15 +3,10 @@ import { notFound } from "next/navigation";
 import ProductDetail from "@/components/product/ProductDetail";
 import ReviewsSection from "@/components/product/ReviewsSection";
 import CollectionRail from "@/components/home/CollectionRail";
-import { getProductBySlug, getRelatedProducts, getReviews, listProducts } from "@/lib/products";
+import { getProductBySlug, getRelatedProducts, getReviews } from "@/lib/products";
 
-/** Static product pages, refreshed on a short TTL and on every write. */
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  const products = await listProducts();
-  return products.map((product) => ({ slug: product.slug }));
-}
+// Product data comes from PostgreSQL at request time, not during Vercel builds.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
