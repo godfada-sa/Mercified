@@ -3,7 +3,10 @@ import "./globals.css";
 import { archivo, inter } from "./fonts";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
+  ),
   title: {
     default: "MERCIFIED — Clinical-Grade Scrubs, Built For The Shift",
     template: "%s · MERCIFIED",

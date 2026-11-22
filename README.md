@@ -61,12 +61,12 @@ Set these values in `.env` for local development. `.env.example` contains the Po
 
 ```ini
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/mercified?schema=public"
-DIRECT_URL="postgresql://postgres:postgres@localhost:5432/mercified?schema=public"
+DATABASE_URL_POOLED="postgresql://postgres:postgres@localhost:5432/mercified?schema=public"
 AUTH_SECRET="replace-with-a-random-secret-of-at-least-32-characters"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
-For Vercel, connect a PostgreSQL provider from the Marketplace (for example Neon) and set `DATABASE_URL` to its pooled connection string and `DIRECT_URL` to its direct/unpooled connection string. Set a unique random `AUTH_SECRET` and the public `NEXT_PUBLIC_SITE_URL` for each deployment environment. The Vercel build runs `prisma migrate deploy` before building. Seed initial catalog/demo data once with `npm run db:seed` after the database is connected; do not rerun the seed against a database with live orders because it clears and recreates seed records.
+For Vercel, `DATABASE_URL` is the direct connection string used for migrations and `DATABASE_URL_POOLED` is the pooled string used by the app. Set a unique random `AUTH_SECRET` for each deployment environment. The Vercel build runs `prisma migrate deploy` before building. Before the first production seed, set `ADMIN_PASSWORD` to a unique password of at least 16 characters and run `npm run db:seed`; production seeding rejects the development default password and hides demo credentials from the login page. Remove `ADMIN_PASSWORD` from Vercel after seeding. Do not rerun the seed against a database with live orders because it clears and recreates seed records.
 
 ---
 
@@ -77,7 +77,7 @@ For Vercel, connect a PostgreSQL provider from the Marketplace (for example Neon
 | Admin    | `admin@mercified.com`   | `Admin123!`    | `/admin`      |
 | Customer | `nurse@mercified.com`   | `Customer123!` | `/`           |
 
-The login screen lists both accounts and can autofill them. Promo code `CLINICAL10` is accepted
+The development login screen lists both accounts and can autofill them. Promo code `CLINICAL10` is accepted
 in the cart summary (client-side demonstration).
 
 Order tracking accepts any seeded order number plus the matching email — e.g.

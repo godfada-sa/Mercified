@@ -6,6 +6,7 @@
  */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
 
 const prisma = new PrismaClient();
 
@@ -462,6 +463,12 @@ const DEMO_ORDERS = [
 async function main() {
   console.log("Seeding MERCIFIED…");
 
+  const isProduction = process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
+  const configuredAdminPassword = process.env.ADMIN_PASSWORD;
+  if (isProduction && (!configuredAdminPassword || configuredAdminPassword.length < 16)) {
+    throw new Error("Set ADMIN_PASSWORD to a unique password of at least 16 characters before production seeding.");
+  }
+
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
   await prisma.review.deleteMany();
@@ -469,8 +476,11 @@ async function main() {
   await prisma.product.deleteMany();
   await prisma.user.deleteMany();
 
-  const adminPassword = await bcrypt.hash("Admin123!", 10);
-  const customerPassword = await bcrypt.hash("Customer123!", 10);
+  const adminPassword = await bcrypt.hash(configuredAdminPassword ?? "Admin123!", 10);
+  const customerPassword = await bcrypt.hash(
+    isProduction ? randomBytes(32).toString("hex") : "Customer123!",
+    10
+  );
 
   const admin = await prisma.user.create({
     data: {
@@ -490,7 +500,7 @@ async function main() {
     },
   });
 
-  console.log(`  · users: ${admin.email} / ${customer.email}`);
+  console.log(`  · users: ${admin.email}${isProduction ? "" : ` / ${customer.email}`}`);
 
   const productMap = new Map<string, { id: string; price: number; variants: { colorName: string; imageUrl: string }[] }>();
 
@@ -600,8 +610,12 @@ async function main() {
   }
 
   console.log("\n✓ Seed complete.");
-  console.log("  Admin  → admin@mercified.com / Admin123!");
-  console.log("  Client → nurse@mercified.com / Customer123!\n");
+  if (isProduction) {
+    console.log("  Admin account created using ADMIN_PASSWORD.");
+  } else {
+    console.log("  Admin  → admin@mercified.com / Admin123!");
+    console.log("  Client → nurse@mercified.com / Customer123!\n");
+  }
 }
 
 main()

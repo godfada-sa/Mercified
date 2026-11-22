@@ -18,6 +18,7 @@ export default function AuthForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const showDemoAccounts = process.env.NODE_ENV !== "production";
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -164,7 +165,7 @@ export default function AuthForm() {
         </button>
       </form>
 
-      <div className="mt-7 border-t border-obsidian/10 pt-5">
+      {showDemoAccounts && <div className="mt-7 border-t border-obsidian/10 pt-5">
         <p className="eyebrow text-obsidian/35">Demo accounts</p>
         <div className="mt-3 grid gap-2">
           <button
@@ -190,7 +191,7 @@ export default function AuthForm() {
             <span className="tabular text-obsidian/40">Customer123!</span>
           </button>
         </div>
-      </div>
+      </div>}
 
       <p className="mt-6 text-center text-[11px] text-obsidian/40">
         <Link href="/" className="link-underline">
