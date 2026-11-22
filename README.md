@@ -21,7 +21,7 @@ role-gated operations dashboard. Built to the brief in
 | Styling    | Tailwind CSS 3.4, self-hosted Archivo + Inter (`next/font/local`) |
 | Motion     | Framer Motion 11                                              |
 | State      | Zustand 5 (persisted bag)                                     |
-| Data       | Prisma 5 + PostgreSQL                                         |
+| Data       | Prisma 6.19 + PostgreSQL                                      |
 | Auth       | `jose` HS256 JWT in an httpOnly cookie + `bcryptjs`           |
 | Images     | `sharp` asset pipeline (background keying → cutout → recolour) |
 
